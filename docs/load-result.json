@@ -1,0 +1,13 @@
+{
+  "recordedAt": "2026-12-23T16:31:10.306Z",
+  "scenario": "GET /api/products, catálogo demonstrativo com 8 produtos, 80 requisições, concorrência 8",
+  "node": "v24.14.1",
+  "requests": 80,
+  "concurrency": 8,
+  "failures": 0,
+  "durationMs": 180.16,
+  "p50Ms": 15.26,
+  "p95Ms": 38.35,
+  "maxMs": 43.38,
+  "scope": "Somente máquina local; não representa capacidade de produção, pagamento ou transporte."
+}

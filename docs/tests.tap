@@ -1,0 +1,350 @@
+TAP version 13
+# (node:20396) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: configuração de produção recusa HTTP, demonstração e ausência de segredos ou SMTP
+ok 1 - configuração de produção recusa HTTP, demonstração e ausência de segredos ou SMTP
+  ---
+  duration_ms: 3.0821
+  type: 'test'
+  ...
+# Subtest: sessão anônima contém CSRF e cookie protegido, sem dados privados em cache
+ok 2 - sessão anônima contém CSRF e cookie protegido, sem dados privados em cache
+  ---
+  duration_ms: 74.1008
+  type: 'test'
+  ...
+# Subtest: CSRF e origem externa bloqueiam mudança de estado
+ok 3 - CSRF e origem externa bloqueiam mudança de estado
+  ---
+  duration_ms: 35.1594
+  type: 'test'
+  ...
+# Subtest: cadastro usa Argon2id, ignora privilégios do navegador e não enumera conta existente
+ok 4 - cadastro usa Argon2id, ignora privilégios do navegador e não enumera conta existente
+  ---
+  duration_ms: 571.0669
+  type: 'test'
+  ...
+# Subtest: senha curta e dados inválidos não criam conta
+ok 5 - senha curta e dados inválidos não criam conta
+  ---
+  duration_ms: 17.1348
+  type: 'test'
+  ...
+# Subtest: login troca a sessão; logout e expiração revogam acesso ao perfil
+ok 6 - login troca a sessão; logout e expiração revogam acesso ao perfil
+  ---
+  duration_ms: 563.0728
+  type: 'test'
+  ...
+# Subtest: cliente comum não acessa administração nem altera função no perfil
+ok 7 - cliente comum não acessa administração nem altera função no perfil
+  ---
+  duration_ms: 390.6052
+  type: 'test'
+  ...
+# Subtest: MFA obrigatório, código válido permite administração e repetição é recusada
+ok 8 - MFA obrigatório, código válido permite administração e repetição é recusada
+  ---
+  duration_ms: 800.2316
+  type: 'test'
+  ...
+# Subtest: endereços são validados e isolados por titular
+ok 9 - endereços são validados e isolados por titular
+  ---
+  duration_ms: 811.4354
+  type: 'test'
+  ...
+# Subtest: recuperação sem SMTP informa indisponibilidade sem emitir token
+ok 10 - recuperação sem SMTP informa indisponibilidade sem emitir token
+  ---
+  duration_ms: 210.7497
+  type: 'test'
+  ...
+# Subtest: token de recuperação só funciona uma vez e revoga sessões existentes
+ok 11 - token de recuperação só funciona uma vez e revoga sessões existentes
+  ---
+  duration_ms: 1045.9507
+  type: 'test'
+  ...
+# Subtest: tentativas repetidas de login são limitadas e logs de auditoria não podem ser alterados
+ok 12 - tentativas repetidas de login são limitadas e logs de auditoria não podem ser alterados
+  ---
+  duration_ms: 1660.0094
+  type: 'test'
+  ...
+# Subtest: quatro logins simultâneos executam no máximo dois trabalhos de senha e recusam excesso sem fila
+ok 13 - quatro logins simultâneos executam no máximo dois trabalhos de senha e recusam excesso sem fila
+  ---
+  duration_ms: 555.1609
+  type: 'test'
+  ...
+# (node:21632) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: preços monetários são calculados no servidor e valores adicionais são rejeitados
+ok 14 - preços monetários são calculados no servidor e valores adicionais são rejeitados
+  ---
+  duration_ms: 21.4109
+  type: 'test'
+  ...
+# Subtest: alteração de preço após revisão exige nova confirmação sem reservar estoque
+ok 15 - alteração de preço após revisão exige nova confirmação sem reservar estoque
+  ---
+  duration_ms: 12.5128
+  type: 'test'
+  ...
+# Subtest: precondição do total inclui o frete recalculado e rejeita ausência do valor revisado
+ok 16 - precondição do total inclui o frete recalculado e rejeita ausência do valor revisado
+  ---
+  duration_ms: 7.1799
+  type: 'test'
+  ...
+# Subtest: estoque é reservado e não permite vender mais que o disponível
+ok 17 - estoque é reservado e não permite vender mais que o disponível
+  ---
+  duration_ms: 8.7977
+  type: 'test'
+  ...
+# Subtest: idempotência retorna o mesmo pedido e rejeita chave com conteúdo divergente
+ok 18 - idempotência retorna o mesmo pedido e rejeita chave com conteúdo divergente
+  ---
+  duration_ms: 7.4463
+  type: 'test'
+  ...
+# Subtest: snapshot preserva preço e endereço após alteração do catálogo/perfil
+ok 19 - snapshot preserva preço e endereço após alteração do catálogo/perfil
+  ---
+  duration_ms: 4.414
+  type: 'test'
+  ...
+# Subtest: consulta de pedido e seleção de endereço exigem propriedade
+ok 20 - consulta de pedido e seleção de endereço exigem propriedade
+  ---
+  duration_ms: 6.1937
+  type: 'test'
+  ...
+# Subtest: expiração libera estoque e cupom uma única vez
+ok 21 - expiração libera estoque e cupom uma única vez
+  ---
+  duration_ms: 9.0038
+  type: 'test'
+  ...
+# Subtest: cupom com limite de uso não pode ser reutilizado em pedidos simultâneos
+ok 22 - cupom com limite de uso não pode ser reutilizado em pedidos simultâneos
+  ---
+  duration_ms: 6.4555
+  type: 'test'
+  ...
+# Subtest: produção comercial permanece fechada sem configuração real e demo não inicia cobrança
+ok 23 - produção comercial permanece fechada sem configuração real e demo não inicia cobrança
+  ---
+  duration_ms: 6.392
+  type: 'test'
+  ...
+# Subtest: checkout comercial exige documentos jurídicos aprovados além das configurações comerciais
+ok 24 - checkout comercial exige documentos jurídicos aprovados além das configurações comerciais
+  ---
+  duration_ms: 8.0695
+  type: 'test'
+  ...
+# Subtest: pagamento só é confirmado com valor, moeda, modo e referência coincidentes
+ok 25 - pagamento só é confirmado com valor, moeda, modo e referência coincidentes
+  ---
+  duration_ms: 8.0286
+  type: 'test'
+  ...
+# Subtest: repetição de notificação financeira não duplica eventos nem altera estoque
+ok 26 - repetição de notificação financeira não duplica eventos nem altera estoque
+  ---
+  duration_ms: 7.6332
+  type: 'test'
+  ...
+# Subtest: notificação atrasada não regride pagamento aprovado para pendente
+ok 27 - notificação atrasada não regride pagamento aprovado para pendente
+  ---
+  duration_ms: 9.799
+  type: 'test'
+  ...
+# Subtest: pagamento tardio exige conciliação e não despacha sem estoque
+ok 28 - pagamento tardio exige conciliação e não despacha sem estoque
+  ---
+  duration_ms: 6.9846
+  type: 'test'
+  ...
+# Subtest: transições controladas impedem aprovação administrativa e exigem rastreio real
+ok 29 - transições controladas impedem aprovação administrativa e exigem rastreio real
+  ---
+  duration_ms: 8.5321
+  type: 'test'
+  ...
+# Subtest: estorno pendente impede expedição e devolução recebida repõe estoque uma única vez
+ok 30 - estorno pendente impede expedição e devolução recebida repõe estoque uma única vez
+  ---
+  duration_ms: 10.3565
+  type: 'test'
+  ...
+# Subtest: assinatura de webhook valida contrato oficial e rejeita mensagem alterada/expirada
+ok 31 - assinatura de webhook valida contrato oficial e rejeita mensagem alterada/expirada
+  ---
+  duration_ms: 1.2432
+  type: 'test'
+  ...
+# Subtest: adaptador do checkout envia total do servidor e reutiliza preferência sem acesso à rede
+ok 32 - adaptador do checkout envia total do servidor e reutiliza preferência sem acesso à rede
+  ---
+  duration_ms: 11.9279
+  type: 'test'
+  ...
+# Subtest: resultado de checkout desconhecido ou URL inválida bloqueia repetição sem chamadas externas
+ok 33 - resultado de checkout desconhecido ou URL inválida bloqueia repetição sem chamadas externas
+  ---
+  duration_ms: 11.8027
+  type: 'test'
+  ...
+# Subtest: webhook consulta provedor por URL fixa e aplica resposta autenticada sem rede
+ok 34 - webhook consulta provedor por URL fixa e aplica resposta autenticada sem rede
+  ---
+  duration_ms: 9.4181
+  type: 'test'
+  ...
+# Subtest: estorno usa chave idempotente e aguarda confirmação financeira sem acesso à rede
+ok 35 - estorno usa chave idempotente e aguarda confirmação financeira sem acesso à rede
+  ---
+  duration_ms: 7.7258
+  type: 'test'
+  ...
+# Subtest: auditoria é append-only e registra antes e depois
+ok 36 - auditoria é append-only e registra antes e depois
+  ---
+  duration_ms: 5.1393
+  type: 'test'
+  ...
+# (node:21632) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# (node:21632) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: última unidade sob duas conexões concorrentes gera um único pedido
+ok 37 - última unidade sob duas conexões concorrentes gera um único pedido
+  ---
+  duration_ms: 1271.1985
+  type: 'test'
+  ...
+# Subtest: backup consistente restaura dados e recusa sobrescrever destino
+ok 38 - backup consistente restaura dados e recusa sobrescrever destino
+  ---
+  duration_ms: 188.6985
+  type: 'test'
+  ...
+# Subtest: carga ilustrativa é recusada em produção e em base já preenchida
+ok 39 - carga ilustrativa é recusada em produção e em base já preenchida
+  ---
+  duration_ms: 5.3931
+  type: 'test'
+  ...
+# Subtest: API de catálogo filtra sem injeção e não expõe administração ao cliente
+ok 40 - API de catálogo filtra sem injeção e não expõe administração ao cliente
+  ---
+  duration_ms: 140.4691
+  type: 'test'
+  ...
+# Subtest: API de cancelamento mantém estoque consistente e notificação persistente
+ok 41 - API de cancelamento mantém estoque consistente e notificação persistente
+  ---
+  duration_ms: 30.6686
+  type: 'test'
+  ...
+# Subtest: consulta de tentativa reconcilia pedido apenas da proprietária e nunca cria pedido
+ok 42 - consulta de tentativa reconcilia pedido apenas da proprietária e nunca cria pedido
+  ---
+  duration_ms: 26.369
+  type: 'test'
+  ...
+# Subtest: administração salva variações, desativa sem apagar histórico e audita alterações
+ok 43 - administração salva variações, desativa sem apagar histórico e audita alterações
+  ---
+  duration_ms: 71.996
+  type: 'test'
+  ...
+# Subtest: upload rejeita SVG executável e reprocessa imagem real removendo extensão original
+ok 44 - upload rejeita SVG executável e reprocessa imagem real removendo extensão original
+  ---
+  duration_ms: 40.9625
+  type: 'test'
+  ...
+# Subtest: sem conteúdo jurídico aprovado o catálogo inicia e o sinal de liberação permanece falso
+ok 45 - sem conteúdo jurídico aprovado o catálogo inicia e o sinal de liberação permanece falso
+  ---
+  duration_ms: 5.2694
+  type: 'test'
+  ...
+# Subtest: conteúdo aprovado é validado como texto e não divulga identidade da aprovação
+ok 46 - conteúdo aprovado é validado como texto e não divulga identidade da aprovação
+  ---
+  duration_ms: 11.2977
+  type: 'test'
+  ...
+# Subtest: arquivo configurado ausente ou com JSON inválido impede inicialização
+ok 47 - arquivo configurado ausente ou com JSON inválido impede inicialização
+  ---
+  duration_ms: 9.7753
+  type: 'test'
+  ...
+# Subtest: rascunho, aprovação incompleta, texto curto ou campos desconhecidos são recusados
+ok 48 - rascunho, aprovação incompleta, texto curto ou campos desconhecidos são recusados
+  ---
+  duration_ms: 28.494
+  type: 'test'
+  ...
+# Subtest: limites de texto, bytes e codificação são aplicados antes de aceitar conteúdo
+ok 49 - limites de texto, bytes e codificação são aplicados antes de aceitar conteúdo
+  ---
+  duration_ms: 20.0948
+  type: 'test'
+  ...
+# (node:24220) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: metadados de produto escapam HTML e publicam preço BRL exato sem inventar avaliações
+ok 50 - metadados de produto escapam HTML e publicam preço BRL exato sem inventar avaliações
+  ---
+  duration_ms: 6.3414
+  type: 'test'
+  ...
+# Subtest: páginas privadas permanecem sem indexação e não refletem consulta ou host recebido
+ok 51 - páginas privadas permanecem sem indexação e não refletem consulta ou host recebido
+  ---
+  duration_ms: 6.1198
+  type: 'test'
+  ...
+# Subtest: metadados preservam símbolos de substituição como texto literal
+ok 52 - metadados preservam símbolos de substituição como texto literal
+  ---
+  duration_ms: 4.2074
+  type: 'test'
+  ...
+# Subtest: demonstração e aprovação pendente bloqueiam indexação e dados estruturados fictícios
+ok 53 - demonstração e aprovação pendente bloqueiam indexação e dados estruturados fictícios
+  ---
+  duration_ms: 4.0067
+  type: 'test'
+  ...
+# Subtest: sitemap inclui somente catálogo público ativo e omite produtos ou categorias desativadas
+ok 54 - sitemap inclui somente catálogo público ativo e omite produtos ou categorias desativadas
+  ---
+  duration_ms: 3.1273
+  type: 'test'
+  ...
+# Subtest: produto inexistente responde 404 sem dados estruturados e filtros de busca não são indexados
+ok 55 - produto inexistente responde 404 sem dados estruturados e filtros de busca não são indexados
+  ---
+  duration_ms: 3.9827
+  type: 'test'
+  ...
+1..55
+# tests 55
+# suites 0
+# pass 55
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 11843.3942

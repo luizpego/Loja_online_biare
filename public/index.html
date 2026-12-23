@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#181818">
+  <meta name="description" content="Biarê — moda feminina. Explore o catálogo, escolha suas peças e acompanhe seus pedidos em um só lugar.">
+  <meta name="robots" content="noindex,nofollow">
+  <meta property="og:title" content="Biarê | Moda feminina">
+  <meta property="og:description" content="Conheça a coleção Biarê.">
+  <title>Biarê | Moda feminina</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div id="environment" class="environment" hidden></div>
+  <div class="topline"><span>MODA FEMININA</span><a href="/pedidos" data-link>Acompanhe seu pedido</a></div>
+  <header class="site-header">
+    <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Abrir menu" aria-expanded="false"></button>
+    <a class="brand" href="/" data-link aria-label="Biarê, página inicial"><span class="brand-crop"><img src="/assets/brand-reference.png" alt="Biarê" width="472" height="491"></span></a>
+    <nav id="main-nav" class="main-nav" aria-label="Navegação principal">
+      <a href="/colecao" data-link>Todos os produtos</a>
+      <a href="/colecao?category=vestidos" data-link>Vestidos</a>
+      <a href="/colecao?category=conjuntos" data-link>Conjuntos</a>
+      <a href="/colecao?category=blusas" data-link>Blusas</a>
+      <a class="sale-link" href="/colecao?promo=true" data-link>Liquida</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-button" id="search-toggle" aria-label="Buscar produtos"></button>
+      <a class="icon-button" id="account-link" href="/conta" data-link aria-label="Minha conta"></a>
+      <a class="icon-button bag-link" id="bag-link" href="/sacola" data-link aria-label="Sacola de compras"><span id="bag-count" class="bag-count">0</span></a>
+    </div>
+  </header>
+  <form class="search-panel" id="search-form" role="search" hidden><label for="global-search">O que você procura?</label><div><input id="global-search" name="q" type="search" placeholder="Busque por uma peça ou cor" maxlength="100"><button class="button" type="submit">Buscar</button></div></form>
+  <main id="conteudo" tabindex="-1"><div class="loading" role="status">Carregando a Biarê…</div></main>
+  <footer class="site-footer">
+    <div class="footer-intro"><a class="brand footer-brand" href="/" data-link aria-label="Biarê, início"><span class="brand-crop"><img src="/assets/brand-reference.png" alt="Biarê" width="472" height="491" loading="lazy"></span></a><p>Moda feminina, com a sua identidade.</p></div>
+    <div><h2>Explore</h2><a href="/colecao" data-link>Todos os produtos</a><a href="/colecao?category=vestidos" data-link>Vestidos</a><a href="/colecao?category=conjuntos" data-link>Conjuntos</a></div>
+    <div><h2>Como podemos ajudar?</h2><a href="/pedidos" data-link>Meus pedidos</a><a href="/ajuda" data-link>Entrega e atendimento</a><a href="/trocas" data-link>Trocas e devoluções</a></div>
+    <div><h2>Sobre a Biarê</h2><a href="/privacidade" data-link>Privacidade</a><a href="/termos" data-link>Termos de compra</a><a href="/conta" data-link>Minha conta</a><a href="/admin" data-link>Área administrativa</a></div>
+    <div class="footer-bottom"><span>© <span id="year"></span> Biarê</span><span id="company-details">Informações comerciais em configuração.</span><span>Feito para acompanhar você.</span></div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="confirm-dialog"><form method="dialog"><h2 id="confirm-title">Confirmar ação</h2><p id="confirm-text"></p><div class="button-row"><button value="cancel" class="button secondary">Voltar</button><button value="confirm" class="button danger">Confirmar</button></div></form></dialog>
+</body>
+</html>
